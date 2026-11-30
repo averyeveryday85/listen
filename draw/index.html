@@ -116,7 +116,7 @@ footer a{color:var(--sub)}
   <div class="main">
     <div class="machine" id="machine">
       <div class="dome" id="dome" aria-hidden="true"></div>
-      <div class="window" aria-live="polite"><span class="status" id="status"></span><div class="roll" id="roll">🎁</div></div>
+      <div class="window" aria-live="polite"><span class="status" id="status"></span><div class="roll" id="roll">?</div></div>
       <div class="btns">
         <button class="go" id="go" type="button">한 명 뽑기</button>
         <button class="ghost" id="reset" type="button">처음부터</button>
@@ -205,7 +205,7 @@ function render(){
   $("cnt").textContent=`${cfg.ids.length}명`;
   $("chips").innerHTML=cfg.ids.map(id=>`<span class="chip${winners.includes(id)?" won":""}" data-id="${esc(id)}">@${esc(id)}</span>`).join("");
   $("slots").innerHTML=Array.from({length:N},(_,k)=>{const w=winners[k];return `<div class="slot${w?" on":""}"><b style="background:${COLS[k%5]}">${k+1}</b><span>${w?"@"+esc(w):"두근두근…"}</span>${w?`<small>${times[k]}</small>`:""}</div>`}).join("");
-  $("left").textContent=winners.length<N?`남은 참여자 ${pool.length}명 · 당첨 ${winners.length}/${N}`:"추첨 완료! 축하드려요 🎉";
+  $("left").textContent=winners.length<N?`남은 참여자 ${pool.length}명 · 당첨 ${winners.length}/${N}`:"추첨 완료! 축하드려요";
   $("go").disabled=busy||winners.length>=N;
   $("go").textContent=winners.length>=N?"추첨 끝":winners.length?"다음 한 명 뽑기":"한 명 뽑기";
 }
@@ -227,7 +227,7 @@ function draw(){
   };
   step();
 }
-function reset(){if(busy)return;pool=cfg.ids.slice();winners=[];times=[];$("roll").textContent="🎁";$("roll").classList.remove("hit");$("status").textContent="버튼을 누르면 추첨이 시작돼요";render()}
+function reset(){if(busy)return;pool=cfg.ids.slice();winners=[];times=[];$("roll").textContent="?";$("roll").classList.remove("hit");$("status").textContent="버튼을 누르면 추첨이 시작돼요";render()}
 $("go").addEventListener("click",draw);
 $("reset").addEventListener("click",reset);
 $("edit").addEventListener("click",()=>{if(busy)return;$("drawView").hidden=true;$("setupView").hidden=false;$("title").value=cfg.t;$("n").value=cfg.n;$("info").value=cfg.i;$("list").value=cfg.ids.join("\n");preview();history.replaceState(null,"",location.pathname)});
