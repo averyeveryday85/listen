@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>캡슐 추첨기 · my.little.chatterbox</title>
+<meta name="description" content="댓글 이벤트 당첨자를 귀여운 캡슐 뽑기로 공정하게 추첨해요. 명단은 내 브라우저에만 있어요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff3c4;--ink:#4a2e2a;--sub:#7a5a52;--pink:#ff8fb1;--pinkd:#e86791;--mint:#8fe0c9;--sky:#9fd4ff;--lemon:#ffd95e;--card:#fffdf6;--line:#f1d89a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'Jua',system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(circle at 12px 12px,#ffe9a3 3px,transparent 3.5px);background-size:44px 44px;min-height:100vh}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+[hidden]{display:none!important}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:400;overflow-wrap:anywhere}
+.lead{margin:6px 0 0;color:var(--sub);font-size:17px}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+.stamp{font-family:'Fredoka',sans-serif;font-weight:600;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--sub);white-space:nowrap}
+.main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);margin-top:20px;align-items:start}
+@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}}
+.machine{background:var(--pink);border-radius:40px 40px 28px 28px;padding:22px 22px 26px;box-shadow:0 10px 0 var(--pinkd);display:flex;flex-direction:column;gap:16px}
+.dome{position:relative;height:170px;border-radius:120px 120px 24px 24px;background:radial-gradient(circle at 30% 25%,#ffffffcc 0 18%,#ffffff55 19% 100%);border:5px solid #fff;overflow:hidden}
+.cap{position:absolute;width:46px;height:46px;border-radius:50%;border:3px solid #fff;overflow:hidden}
+.cap::after{content:"";position:absolute;left:0;right:0;top:50%;bottom:0;background:#fffdf6}
+.spin .cap{animation:jig .35s ease-in-out infinite alternate}
+@keyframes jig{to{transform:translateY(-10px) rotate(14deg)}}
+.window{background:var(--card);border:5px solid #fff;border-radius:22px;height:120px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 3px var(--pinkd)}
+.roll{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(24px,4.2vw,38px);text-align:center;padding:14px 12px 0;overflow-wrap:anywhere;line-height:1.1}
+.roll.hit{color:var(--pinkd);animation:pop .5s ease}
+@keyframes pop{40%{transform:scale(1.18)}}
+.status{position:absolute;top:8px;left:0;right:0;text-align:center;font-size:13px;color:var(--sub)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:0;border-radius:18px;min-height:52px;padding:0 22px;font-size:20px;color:var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.go{flex:1 1 220px;background:var(--lemon);box-shadow:0 6px 0 #d9a92a}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #d9a92a}
+.go:disabled{opacity:.55;cursor:default;transform:none}
+.ghost{background:#fff;color:var(--pinkd);box-shadow:0 6px 0 #f3c6d4;font-size:16px}
+.left{color:#fff;font-size:16px;text-align:center}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.panel h2{margin:0;font-size:24px;font-weight:400}
+.slot{display:flex;align-items:center;gap:12px;border:2px dashed var(--line);border-radius:18px;padding:10px 14px;min-height:58px;background:#fff}
+.slot b{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:'Fredoka',sans-serif;color:#fff;font-size:17px}
+.slot span{font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;color:#c9b38a;overflow-wrap:anywhere}
+.slot.on{border-style:solid;border-color:var(--pink);animation:pop .5s ease}
+.slot.on span{color:var(--ink)}
+.slot small{margin-left:auto;font-size:13px;color:var(--sub);white-space:nowrap}
+h3{font-size:22px;font-weight:400;margin:0 0 4px}
+.note{color:var(--sub);font-size:14px;margin:0 0 12px;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:'Fredoka',sans-serif;font-weight:500;font-size:15px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:5px 12px;overflow-wrap:anywhere}
+.chip.lit{background:var(--sky);border-color:var(--sky)}
+.chip.won{background:var(--pink);border-color:var(--pink);color:#fff}
+.how{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 18px;font-size:14px;color:var(--sub);margin-top:18px;line-height:1.7}
+.conf{position:fixed;top:-20px;width:10px;height:14px;border-radius:3px;z-index:9;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+/* setup */
+.setup{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);margin-top:20px;align-items:start}
+@media(max-width:760px){.setup{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:17px;margin:0 0 6px}
+input,textarea{width:100%;font:16px/1.5 'Fredoka','Jua',sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+textarea{min-height:260px;resize:vertical}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row>div{flex:1 1 160px}
+.field{margin-bottom:16px}
+.small{font-size:14px;color:var(--sub);margin-top:6px}
+.err{color:#c62d5c;font-size:15px;min-height:22px}
+.mini{min-height:44px;font-size:15px;padding:0 16px}
+footer{color:var(--sub);font-size:13px;text-align:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+footer a{color:var(--sub)}
+@media(prefers-reduced-motion:reduce){.spin .cap,.conf,.roll.hit,.slot.on{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- 1. 명단 넣기 -->
+<section class="band" id="setupView">
+  <h1>캡슐 추첨기</h1>
+  <p class="lead">댓글 이벤트 참여자 명단을 넣고, 캡슐 뽑기로 한 명씩 공정하게 추첨해요</p>
+  <form class="setup" id="form" novalidate>
+    <div class="panel">
+      <div class="field">
+        <label for="title">이벤트 이름</label>
+        <input id="title" maxlength="60" placeholder="예) 그림책 나눔 댓글 이벤트">
+      </div>
+      <div class="field">
+        <label for="list">참여자 명단</label>
+        <textarea id="list" placeholder="아이디를 한 줄에 하나씩, 또는 띄어쓰기·쉼표로 구분해서 붙여 넣어 주세요&#10;@는 붙어 있어도 괜찮아요&#10;&#10;sunny_mom&#10;@book.lover&#10;happy123"></textarea>
+        <div class="small">같은 아이디는 한 번만 들어가요 · 명단은 이 브라우저에만 있고 어디에도 저장·전송되지 않아요</div>
+      </div>
+      <div class="row">
+        <div><label for="n">당첨 인원</label><input id="n" type="number" min="1" max="100" value="5" inputmode="numeric"></div>
+        <div><label for="info">안내 문구 (선택)</label><input id="info" maxlength="80" placeholder="예) 마감 12월 1일 · 발표 스토리"></div>
+      </div>
+      <div class="err" id="err" role="alert"></div>
+      <div class="btns"><button class="go" type="submit">추첨기 열기</button></div>
+    </div>
+    <div class="panel">
+      <h2>미리 보기 <span id="pcnt" style="color:var(--sub);font-size:18px"></span></h2>
+      <div class="chips" id="preview"><span class="note">명단을 넣으면 여기에 참여자가 보여요</span></div>
+    </div>
+  </form>
+</section>
+
+<!-- 2. 추첨 -->
+<section class="band" id="drawView" hidden>
+  <div class="top">
+    <div>
+      <h1 id="dTitle"></h1>
+      <p class="lead" id="dLead"></p>
+    </div>
+    <span class="stamp" id="clock"></span>
+  </div>
+  <div class="main">
+    <div class="machine" id="machine">
+      <div class="dome" id="dome" aria-hidden="true"></div>
+      <div class="window" aria-live="polite"><span class="status" id="status"></span><div class="roll" id="roll">🎁</div></div>
+      <div class="btns">
+        <button class="go" id="go" type="button">한 명 뽑기</button>
+        <button class="ghost" id="reset" type="button">처음부터</button>
+      </div>
+      <div class="left" id="left"></div>
+    </div>
+    <div class="panel">
+      <h2>당첨자</h2>
+      <div id="slots" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+  </div>
+  <div style="margin-top:28px">
+    <h3>참여자 <span id="cnt"></span></h3>
+    <p class="note" id="dInfo"></p>
+    <div class="chips" id="chips"></div>
+    <div class="how">추첨 방식: 브라우저의 암호학적 무작위 숫자(crypto.getRandomValues)로 남은 참여자 중 한 명을 뽑아요. 뽑힌 분은 목록에서 빠져서 같은 분이 두 번 당첨되지 않아요. 결과는 누를 때마다 새로 정해지니, 화면을 녹화한 판을 공식 결과로 써 주세요.</div>
+    <div class="btns" style="margin-top:14px">
+      <button class="ghost mini" id="edit" type="button">명단 고치기</button>
+      <button class="ghost mini" id="copy" type="button">이 명단 링크 복사</button>
+      <span class="small" id="copyMsg" style="align-self:center"></span>
+    </div>
+  </div>
+</section>
+
+<footer>made by <a href="https://www.instagram.com/my.little.chatterbox/">@my.little.chatterbox</a> · 누구나 무료로 쓸 수 있어요</footer>
+
+<script>
+{
+const COLS=["#ff8fb1","#8fe0c9","#9fd4ff","#ffd95e","#c8a8ff"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cfg={t:"",n:5,i:"",ids:[]}, pool=[], winners=[], times=[], busy=false;
+
+/* 명단 정리: 줄바꿈·쉼표·띄어쓰기로 나누고 @ 제거, 중복 제거 */
+function parse(text){
+  const seen=new Set(), out=[];
+  for(let w of text.split(/[\s,;]+/)){
+    w=w.replace(/^@+/,"").trim();
+    if(!w)continue;
+    const k=w.toLowerCase();
+    if(!seen.has(k)){seen.add(k);out.push(w)}
+  }
+  return out.slice(0,3000);
+}
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
+
+function preview(){
+  const ids=parse($("list").value);
+  $("pcnt").textContent=ids.length?`${ids.length}명`:"";
+  $("preview").innerHTML=ids.length?ids.map(id=>`<span class="chip">@${esc(id)}</span>`).join(""):'<span class="note">명단을 넣으면 여기에 참여자가 보여요</span>';
+}
+$("list").addEventListener("input",preview);
+
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const ids=parse($("list").value), n=Math.floor(+$("n").value||0);
+  if(ids.length<1){$("err").textContent="참여자 명단을 넣어 주세요";return}
+  if(n<1){$("err").textContent="당첨 인원을 1명 이상으로 정해 주세요";return}
+  if(n>ids.length){$("err").textContent=`참여자(${ids.length}명)보다 당첨 인원이 많아요`;return}
+  $("err").textContent="";
+  cfg={t:$("title").value.trim()||"댓글 이벤트 추첨",n,i:$("info").value.trim(),ids};
+  try{localStorage.setItem("capsule-draw",JSON.stringify(cfg))}catch(_){}
+  openDraw();
+});
+
+function openDraw(){
+  $("setupView").hidden=true; $("drawView").hidden=false;
+  $("dTitle").textContent=cfg.t;
+  $("dLead").textContent=`참여해 주신 ${cfg.ids.length}분 중 ${cfg.n}분을 뽑아요`;
+  $("dInfo").textContent=(cfg.i?cfg.i+" · ":"")+"한 사람당 한 번";
+  reset(); scrollTo(0,0);
+}
+
+let seed=7; const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+$("dome").innerHTML=Array.from({length:22},(_,k)=>`<span class="cap" style="left:${4+rnd()*84}%;top:${18+rnd()*64}%;background:${COLS[k%5]};transform:rotate(${rnd()*360}deg)"></span>`).join("");
+
+function pick(n){const a=new Uint32Array(1);const lim=Math.floor(4294967296/n)*n;do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%n}
+const now=()=>new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+function tick(){$("clock").textContent=new Date().toLocaleString("ko-KR",{year:"numeric",month:"long",day:"numeric",weekday:"short",hour:"2-digit",minute:"2-digit",second:"2-digit"})}
+setInterval(tick,1000);tick();
+
+function render(){
+  const N=cfg.n;
+  $("cnt").textContent=`${cfg.ids.length}명`;
+  $("chips").innerHTML=cfg.ids.map(id=>`<span class="chip${winners.includes(id)?" won":""}" data-id="${esc(id)}">@${esc(id)}</span>`).join("");
+  $("slots").innerHTML=Array.from({length:N},(_,k)=>{const w=winners[k];return `<div class="slot${w?" on":""}"><b style="background:${COLS[k%5]}">${k+1}</b><span>${w?"@"+esc(w):"두근두근…"}</span>${w?`<small>${times[k]}</small>`:""}</div>`}).join("");
+  $("left").textContent=winners.length<N?`남은 참여자 ${pool.length}명 · 당첨 ${winners.length}/${N}`:"추첨 완료! 축하드려요 🎉";
+  $("go").disabled=busy||winners.length>=N;
+  $("go").textContent=winners.length>=N?"추첨 끝":winners.length?"다음 한 명 뽑기":"한 명 뽑기";
+}
+function confetti(){if(reduce)return;for(let k=0;k<40;k++){const c=document.createElement("span");c.className="conf";c.style.left=Math.random()*100+"vw";c.style.background=COLS[k%5];c.style.animationDelay=Math.random()*.4+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}}
+
+function draw(){
+  if(busy||winners.length>=cfg.n)return;
+  busy=true; render();
+  const idx=pick(pool.length), win=pool[idx], roll=$("roll");
+  roll.classList.remove("hit"); $("machine").classList.add("spin"); $("status").textContent="데구르르… 누가 나올까요?";
+  const chips=[...document.querySelectorAll(".chip:not(.won)")], total=reduce?6:34; let k=0;
+  const step=()=>{
+    const show=k<total-1?pool[pick(pool.length)]:win;
+    roll.textContent="@"+show;
+    chips.forEach(c=>c.classList.toggle("lit",c.dataset.id===show));
+    k++;
+    if(k<total){setTimeout(step,reduce?120:45+(k/total)**3*380)}
+    else{pool.splice(idx,1);winners.push(win);times.push(now());roll.classList.add("hit");$("machine").classList.remove("spin");$("status").textContent=`${winners.length}번째 당첨자예요!`;busy=false;render();confetti()}
+  };
+  step();
+}
+function reset(){if(busy)return;pool=cfg.ids.slice();winners=[];times=[];$("roll").textContent="🎁";$("roll").classList.remove("hit");$("status").textContent="버튼을 누르면 추첨이 시작돼요";render()}
+$("go").addEventListener("click",draw);
+$("reset").addEventListener("click",reset);
+$("edit").addEventListener("click",()=>{if(busy)return;$("drawView").hidden=true;$("setupView").hidden=false;$("title").value=cfg.t;$("n").value=cfg.n;$("info").value=cfg.i;$("list").value=cfg.ids.join("\n");preview();history.replaceState(null,"",location.pathname)});
+$("copy").addEventListener("click",async()=>{
+  const url=location.origin+location.pathname+"#d="+enc(cfg);
+  try{await navigator.clipboard.writeText(url);$("copyMsg").textContent="복사했어요! 이 링크로 열면 같은 명단이 바로 나와요"}
+  catch(_){$("copyMsg").textContent="복사가 안 됐어요. 주소창의 링크를 써 주세요";history.replaceState(null,"","#d="+enc(cfg))}
+});
+
+/* 링크(#d=...)로 열면 바로 추첨 화면, 아니면 지난 명단을 채워 둠 */
+const m=location.hash.match(/^#d=([\w-]+)/);
+let loaded=false;
+if(m){try{const o=dec(m[1]);if(Array.isArray(o.ids)&&o.ids.length){cfg={t:String(o.t||"댓글 이벤트 추첨").slice(0,60),n:Math.max(1,Math.min(+o.n||1,o.ids.length)),i:String(o.i||"").slice(0,80),ids:parse(o.ids.join("\n"))};openDraw();loaded=true}}catch(_){}}
+if(!loaded){try{const o=JSON.parse(localStorage.getItem("capsule-draw")||"null");if(o&&o.ids){$("title").value=o.t||"";$("n").value=o.n||5;$("info").value=o.i||"";$("list").value=o.ids.join("\n");preview()}}catch(_){}}
+}
+</script>
+</body>
+</html>
