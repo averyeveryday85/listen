@@ -58,7 +58,7 @@ const $=id=>document.getElementById(id);
 const audio=new Audio();audio.preload='auto';let cur=null;
 const idle=()=>$('hint').textContent='눌러서 들어 보세요';
 function mark(el){if(cur)cur.classList.remove('on');cur=el;if(el)el.classList.add('on');}
-function play(f,el,msg){mark(el);audio.src='audio/'+f+'.m4a?v=2';$('hint').textContent=msg;audio.play().catch(()=>{$('hint').textContent='다시 한 번 눌러 주세요';});}
+function play(f,el,msg){mark(el);audio.src='audio/'+f+'.m4a?v=3';$('hint').textContent=msg;audio.play().catch(()=>{$('hint').textContent='다시 한 번 눌러 주세요';});}
 function btn(cls,html,label,f,msg){const b=document.createElement('button');b.className=cls;b.innerHTML=html;b.setAttribute('aria-label',label);b.onclick=()=>play(f,b,msg);return b;}
 D.letters.forEach(([l,s,f])=>$('letters').append(btn('lt','<b>'+l+'</b><span>/'+s+'/</span>',l+' 소리 듣기',f,'소리를 따라 해 보세요')));
 function wordBox(list,id){list.forEach(([w,f,s])=>{const d=document.createElement('div');d.className='bw';
