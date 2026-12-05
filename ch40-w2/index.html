@@ -30,6 +30,8 @@ h2 small{font-family:'Noto Sans KR',sans-serif;font-size:13px;color:var(--gray);
 .seg{min-height:38px;background:var(--t);color:var(--c);border-radius:14px;font-weight:700;font-size:13px;transition:transform .08s}
 .chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
 .chain .word{min-width:76px;padding:0 10px;font-size:24px;min-height:54px}
+.sub{font-size:14px;font-weight:700;color:var(--c);margin:16px 0 0}
+.cw{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .chain em{font-style:normal;color:var(--gray);font-size:18px}
 .sent{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .sent .word{text-align:left;padding:10px 16px;font-size:22px;min-height:56px;display:flex;align-items:center;gap:10px}
@@ -47,7 +49,7 @@ footer{font-size:14px;color:var(--gray);margin-top:30px;text-align:center}
   <p class="hint" id="hint" role="status"></p>
   <h2><i></i>이번 주 소리</h2><div class="letters" id="letters"></div>
   <h2><i></i>단어 읽기 <small>소리 하나씩 → 붙여 읽기</small></h2><div class="grid" id="words"></div>
-  <section id="chainbox" hidden><h2><i></i>소리 하나 바꾸기</h2><div class="chain" id="chain"></div><div class="chain" id="chain2"></div></section>
+  <section id="chainbox" hidden><h2><i></i>소리 하나 바꾸기</h2><p class="sub">위: 화살표를 따라 이어 읽기</p><div class="chain" id="chain"></div><p class="sub" id="sub2"></p><div class="chain" id="chain2"></div></section>
   <h2><i></i>nonsense word <small>없는 단어</small></h2><div class="grid" id="non"></div>
   <h2><i></i>문장 읽기</h2><div class="sent" id="sent"></div>
   <footer>my.little.chatterbox</footer>
@@ -66,8 +68,8 @@ function wordBox(list,id){list.forEach(([w,f,s])=>{const d=document.createElemen
   if(s)d.append(btn('seg','소리 하나씩',w+' 소리 하나씩 듣기',s,'소리 하나씩 듣고 붙여 읽어 보세요'));
   $(id).append(d);});}
 wordBox(D.words,'words');wordBox(D.non,'non');
-function chain(list,id){list.forEach(([w,f],i)=>{if(i){const e=document.createElement('em');e.textContent='→';$(id).append(e);}$(id).append(btn('word',w,w+' 듣기',f,'바뀐 소리를 찾아 보세요'));});}
-if(D.chain.length){$('chainbox').hidden=false;chain(D.chain,'chain');chain(D.chain2,'chain2');}
+function chain(list,id){list.forEach(([w,f],i)=>{const u=document.createElement('span');u.className='cw';if(i){const e=document.createElement('em');e.textContent='→';u.append(e);}u.append(btn('word',w,w+' 듣기',f,'바뀐 소리를 찾아 보세요'));$(id).append(u);});}
+if(D.chain.length){$('chainbox').hidden=false;chain(D.chain,'chain');chain(D.chain2,'chain2');if(D.chain2.length)$('sub2').textContent='아래: '+D.chain2[0][0]+'에서 시작해 한 칸씩 쓰기';}
 D.sent.forEach(([s,f],i)=>$('sent').append(btn('word','<small>'+(i+1)+'</small>'+s,s+' 듣기',f,'손가락으로 짚으며 따라 읽어 보세요')));
 audio.addEventListener('ended',()=>{mark(null);idle();});
 audio.addEventListener('error',()=>{if(audio.getAttribute('src'))$('hint').textContent='소리를 불러오지 못했어요. 새로고침해 주세요.';});
