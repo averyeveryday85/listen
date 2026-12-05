@@ -38,6 +38,11 @@ h2 small{font-family:'Noto Sans KR',sans-serif;font-size:13px;color:var(--gray);
 .sent .word small{font-family:'Noto Sans KR',sans-serif;font-size:13px;color:var(--c);font-weight:700;min-width:22px}
 .lt:active,.word:active,.seg:active{transform:translateY(3px)}
 .on{background:var(--t)!important;border-color:var(--c)!important}.lt.on{background:var(--ink)!important}
+.tag{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:12px 0 0;font-size:13px;color:var(--gray);scroll-margin-top:70px}
+.tag b{background:var(--c);color:#fff;border-radius:999px;padding:2px 10px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:14px}
+.tag span{font-weight:700}
+.grp{border-radius:16px;transition:background .3s}.grp.hit{background:var(--t);box-shadow:0 0 0 8px var(--t)}
+.word.hit{border-color:var(--c);box-shadow:0 0 0 4px var(--t)}
 footer{font-size:14px;color:var(--gray);margin-top:30px;text-align:center}
 @media (prefers-reduced-motion:reduce){.lt,.word,.seg{transition:none}}
 </style>
@@ -47,33 +52,46 @@ footer{font-size:14px;color:var(--gray);margin-top:30px;text-align:center}
   <h1>2주 차 정답 소리</h1>
   <p class="lead">누르면 소리가 나와요. 아이와 같이 듣고 따라 말해 보세요.</p>
   <p class="hint" id="hint" role="status"></p>
-  <h2><i></i>이번 주 소리</h2><div class="letters" id="letters"></div>
-  <h2><i></i>단어 읽기 <small>소리 하나씩 → 붙여 읽기</small></h2><div class="grid" id="words"></div>
-  <section id="chainbox" hidden><h2><i></i>소리 하나 바꾸기</h2><p class="sub">위: 화살표를 따라 이어 읽기</p><div class="chain" id="chain"></div><p class="sub" id="sub2"></p><div class="chain" id="chain2"></div></section>
-  <h2><i></i>nonsense word <small>없는 단어</small></h2><div class="grid" id="non"></div>
-  <h2><i></i>문장 읽기</h2><div class="sent" id="sent"></div>
+  <h2><i></i>이번 주 소리</h2><div id="lettag"></div><div class="letters" id="letters"></div>
+  <h2><i></i>단어 읽기 <small>소리 하나씩 → 붙여 읽기</small></h2><div id="words"></div>
+  <section id="chainbox" hidden><h2><i></i>소리 하나 바꾸기</h2><div id="chaintag"></div><p class="sub">위: 화살표를 따라 이어 읽기</p><div class="chain" id="chain"></div><p class="sub" id="sub2"></p><div class="chain" id="chain2"></div></section>
+  <h2><i></i>nonsense word <small>없는 단어</small></h2><div id="non"></div>
+  <h2><i></i>문장 읽기</h2><div id="sent"></div>
   <footer>my.little.chatterbox</footer>
 </main>
 <script>
-const D={"letters": [["f", "f", "l-f"], ["p", "p", "l-p"], ["c", "k", "l-c"], ["i", "ĭ", "l-i"]], "words": [["it", "w-it", "s-it"], ["if", "w-if", "s-if"], ["sit", "w-sit", "s-sit"], ["sip", "w-sip", "s-sip"], ["tip", "w-tip", "s-tip"], ["fit", "w-fit", "s-fit"], ["pit", "w-pit", ""], ["fat", "w-fat", ""], ["cap", "w-cap", ""], ["tap", "w-tap", ""], ["Tim", "w-tim", ""], ["mat", "w-mat", ""], ["cat", "w-cat", ""], ["map", "w-map", ""]], "non": [["fip", "n-fip", ""], ["mip", "n-mip", ""], ["pim", "n-pim", ""], ["sif", "n-sif", ""], ["taf", "n-taf", ""]], "chain": [], "chain2": [], "sent": [["Sit!", "t1"], ["Tim, sit!", "t2"], ["Tim sat.", "t3"], ["Pam, sit!", "t4"], ["Pam sat.", "t5"], ["Cat, sit!", "t6"], ["Cat sat!", "t7"]]};
+const D={"lettag": [{"day": 6, "page": 2, "name": "글자 카드"}], "letters": [["f", "f", "l-f"], ["p", "p", "l-p"], ["c", "k", "l-c"], ["i", "ĭ", "l-i"]], "words": [["it", "w-it", "s-it", [{"day": 10, "page": 24, "name": "단어 읽기"}]], ["if", "w-if", "s-if", [{"day": 10, "page": 24, "name": "단어 읽기"}]], ["sit", "w-sit", "s-sit", [{"day": 10, "page": 24, "name": "단어 읽기"}]], ["sip", "w-sip", "s-sip", [{"day": 10, "page": 24, "name": "단어 읽기"}]], ["tip", "w-tip", "s-tip", [{"day": 10, "page": 24, "name": "단어 읽기"}]], ["fit", "w-fit", "s-fit", [{"day": 10, "page": 24, "name": "단어 읽기"}]], ["pit", "w-pit", "", [{"day": 10, "page": 24, "name": "단어 읽기"}]], ["fat", "w-fat", "", [{"day": 10, "page": 24, "name": "단어 읽기"}]], ["cap", "w-cap", "", [{"day": 10, "page": 24, "name": "단어 읽기"}]], ["tap", "w-tap", "", [{"day": 10, "page": 24, "name": "단어 읽기"}]], ["Tim", "w-tim", "", [{"day": 10, "page": 24, "name": "단어 읽기"}]], ["mat", "w-mat", "", [{"day": 10, "page": 25, "name": "단어와 그림 잇기"}]], ["cat", "w-cat", "", [{"day": 10, "page": 25, "name": "단어와 그림 잇기"}]], ["map", "w-map", "", [{"day": 10, "page": 25, "name": "단어와 그림 잇기"}]]], "non": [["fip", "n-fip", "", [{"day": 10, "page": 30, "name": "주간 확인"}]], ["mip", "n-mip", "", [{"day": 10, "page": 30, "name": "주간 확인"}]], ["pim", "n-pim", "", [{"day": 10, "page": 30, "name": "주간 확인"}]], ["sif", "n-sif", "", [{"day": 10, "page": 30, "name": "주간 확인"}]], ["taf", "n-taf", "", [{"day": 10, "page": 30, "name": "주간 확인"}]]], "chain": [], "chain2": [], "sent": [["Sit!", "t1", "", [{"day": 10, "page": 29, "name": "미니북"}]], ["Tim, sit!", "t2", "", [{"day": 10, "page": 29, "name": "미니북"}]], ["Tim sat.", "t3", "", [{"day": 10, "page": 29, "name": "미니북"}]], ["Pam, sit!", "t4", "", [{"day": 10, "page": 29, "name": "미니북"}]], ["Pam sat.", "t5", "", [{"day": 10, "page": 29, "name": "미니북"}]], ["Cat, sit!", "t6", "", [{"day": 10, "page": 29, "name": "미니북"}]], ["Cat sat!", "t7", "", [{"day": 10, "page": 29, "name": "미니북"}]]]};
 const $=id=>document.getElementById(id);
 const audio=new Audio();audio.preload='auto';let cur=null;
 const idle=()=>$('hint').textContent='눌러서 들어 보세요';
 function mark(el){if(cur)cur.classList.remove('on');cur=el;if(el)el.classList.add('on');}
 function play(f,el,msg){mark(el);audio.src='audio/'+f+'.m4a?v=3';$('hint').textContent=msg;audio.play().catch(()=>{$('hint').textContent='다시 한 번 눌러 주세요';});}
 function btn(cls,html,label,f,msg){const b=document.createElement('button');b.className=cls;b.innerHTML=html;b.setAttribute('aria-label',label);b.onclick=()=>play(f,b,msg);return b;}
+function tagEl(tags){const d=document.createElement('div');d.className='tag';d.id=tags.map(x=>'p'+x.page).join(' ').split(' ')[0];
+  tags.forEach((x,i)=>{if(i){const s=document.createElement('i');s.textContent='·';s.style.fontStyle='normal';d.append(s);}
+   const b=document.createElement('b');b.textContent='Day '+x.day;const s=document.createElement('span');s.textContent=x.page+'페이지 '+x.name;d.append(b,s);});return d;}
+function groups(list){const g=[];list.forEach(it=>{const k=JSON.stringify(it[3]);if(!g.length||g[g.length-1].k!==k)g.push({k,tags:it[3],items:[]});g[g.length-1].items.push(it);});return g;}
+const alias={};
+function grpBox(parent,tags){const box=document.createElement('div');box.className='grp';const te=tagEl(tags);box.append(te);tags.forEach(x=>alias['p'+x.page]=alias['p'+x.page]||box);parent.append(box);return box;}
+$('lettag').append(tagEl(D.lettag));
 D.letters.forEach(([l,s,f])=>$('letters').append(btn('lt','<b>'+l+'</b><span>/'+s+'/</span>',l+' 소리 듣기',f,'소리를 따라 해 보세요')));
-function wordBox(list,id){list.forEach(([w,f,s])=>{const d=document.createElement('div');d.className='bw';
-  d.append(btn('word',w,w+' 듣기',f,'단어를 따라 읽어 보세요'));
-  if(s)d.append(btn('seg','소리 하나씩',w+' 소리 하나씩 듣기',s,'소리 하나씩 듣고 붙여 읽어 보세요'));
-  $(id).append(d);});}
+function wordBox(list,id){groups(list).forEach(g=>{const box=grpBox($(id),g.tags);const grid=document.createElement('div');grid.className='grid';box.append(grid);
+  g.items.forEach(([w,f,s])=>{const d=document.createElement('div');d.className='bw';const b=btn('word',w,w+' 듣기',f,'단어를 따라 읽어 보세요');b.id=f;d.append(b);
+  if(s)d.append(btn('seg','소리 하나씩',w+' 소리 하나씩 듣기',s,'소리 하나씩 듣고 붙여 읽어 보세요'));grid.append(d);});});}
 wordBox(D.words,'words');wordBox(D.non,'non');
 function chain(list,id){list.forEach(([w,f],i)=>{const u=document.createElement('span');u.className='cw';if(i){const e=document.createElement('em');e.textContent='→';u.append(e);}u.append(btn('word',w,w+' 듣기',f,'바뀐 소리를 찾아 보세요'));$(id).append(u);});}
-if(D.chain.length){$('chainbox').hidden=false;chain(D.chain,'chain');chain(D.chain2,'chain2');if(D.chain2.length)$('sub2').textContent='아래: '+D.chain2[0][0]+'에서 시작해 한 칸씩 쓰기';}
-D.sent.forEach(([s,f],i)=>$('sent').append(btn('word','<small>'+(i+1)+'</small>'+s,s+' 듣기',f,'손가락으로 짚으며 따라 읽어 보세요')));
+if(D.chain.length){$('chainbox').hidden=false;const cb=grpBox($('chaintag'),D.chain[0][3]);chain(D.chain,'chain');chain(D.chain2,'chain2');if(D.chain2.length)$('sub2').textContent='아래: '+D.chain2[0][0]+'에서 시작해 한 칸씩 쓰기';}
+groups(D.sent).forEach(g=>{const box=grpBox($('sent'),g.tags);const l=document.createElement('div');l.className='sent';box.append(l);
+  g.items.forEach(([s,f])=>{const i=D.sent.findIndex(x=>x[1]===f);l.append(btn('word','<small>'+(i+1)+'</small>'+s,s+' 듣기',f,'손가락으로 짚으며 따라 읽어 보세요'));});});
+function jump(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;
+  let el=alias[h]||document.getElementById(h);if(!el)return;
+  const target=el.classList.contains('word')?el:el;target.classList.add('hit');
+  setTimeout(()=>target.scrollIntoView({block:'center'}),50);
+  $('hint').textContent=el.classList.contains('word')?'표시된 단어를 눌러 들어 보세요':'이 페이지 소리예요. 눌러서 들어 보세요';
+  return true;}
 audio.addEventListener('ended',()=>{mark(null);idle();});
 audio.addEventListener('error',()=>{if(audio.getAttribute('src'))$('hint').textContent='소리를 불러오지 못했어요. 새로고침해 주세요.';});
-idle();
+if(!jump())idle();
 </script>
 </body>
 </html>

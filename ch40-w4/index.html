@@ -38,6 +38,11 @@ h2 small{font-family:'Noto Sans KR',sans-serif;font-size:13px;color:var(--gray);
 .sent .word small{font-family:'Noto Sans KR',sans-serif;font-size:13px;color:var(--c);font-weight:700;min-width:22px}
 .lt:active,.word:active,.seg:active{transform:translateY(3px)}
 .on{background:var(--t)!important;border-color:var(--c)!important}.lt.on{background:var(--ink)!important}
+.tag{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:12px 0 0;font-size:13px;color:var(--gray);scroll-margin-top:70px}
+.tag b{background:var(--c);color:#fff;border-radius:999px;padding:2px 10px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:14px}
+.tag span{font-weight:700}
+.grp{border-radius:16px;transition:background .3s}.grp.hit{background:var(--t);box-shadow:0 0 0 8px var(--t)}
+.word.hit{border-color:var(--c);box-shadow:0 0 0 4px var(--t)}
 footer{font-size:14px;color:var(--gray);margin-top:30px;text-align:center}
 @media (prefers-reduced-motion:reduce){.lt,.word,.seg{transition:none}}
 </style>
@@ -47,33 +52,46 @@ footer{font-size:14px;color:var(--gray);margin-top:30px;text-align:center}
   <h1>4주 차 정답 소리</h1>
   <p class="lead">누르면 소리가 나와요. 아이와 같이 듣고 따라 말해 보세요.</p>
   <p class="hint" id="hint" role="status"></p>
-  <h2><i></i>이번 주 소리</h2><div class="letters" id="letters"></div>
-  <h2><i></i>단어 읽기 <small>소리 하나씩 → 붙여 읽기</small></h2><div class="grid" id="words"></div>
-  <section id="chainbox" hidden><h2><i></i>소리 하나 바꾸기</h2><p class="sub">위: 화살표를 따라 이어 읽기</p><div class="chain" id="chain"></div><p class="sub" id="sub2"></p><div class="chain" id="chain2"></div></section>
-  <h2><i></i>nonsense word <small>없는 단어</small></h2><div class="grid" id="non"></div>
-  <h2><i></i>문장 읽기</h2><div class="sent" id="sent"></div>
+  <h2><i></i>이번 주 소리</h2><div id="lettag"></div><div class="letters" id="letters"></div>
+  <h2><i></i>단어 읽기 <small>소리 하나씩 → 붙여 읽기</small></h2><div id="words"></div>
+  <section id="chainbox" hidden><h2><i></i>소리 하나 바꾸기</h2><div id="chaintag"></div><p class="sub">위: 화살표를 따라 이어 읽기</p><div class="chain" id="chain"></div><p class="sub" id="sub2"></p><div class="chain" id="chain2"></div></section>
+  <h2><i></i>nonsense word <small>없는 단어</small></h2><div id="non"></div>
+  <h2><i></i>문장 읽기</h2><div id="sent"></div>
   <footer>my.little.chatterbox</footer>
 </main>
 <script>
-const D={"letters": [["l", "l", "l-l"], ["e", "ĕ", "l-e"], ["k", "k", "l-k"], ["h", "h", "l-h"]], "words": [["et", "w-et", ""], ["it", "w-it", ""], ["net", "w-net", ""], ["pet", "w-pet", ""], ["kit", "w-kit", ""], ["lit", "w-lit", ""], ["hen", "w-hen", ""], ["ten", "w-ten", ""], ["red", "w-red", ""], ["kid", "w-kid", ""], ["lid", "w-lid", ""], ["lip", "w-lip", ""], ["lot", "w-lot", ""]], "non": [["hep", "n-hep", ""], ["lem", "n-lem", ""], ["kep", "n-kep", ""], ["nel", "n-nel", ""], ["het", "n-het", ""]], "chain": [["hen", "w-hen", ""], ["pen", "w-pen", ""], ["pet", "w-pet", ""], ["pit", "w-pit", ""], ["kit", "w-kit", ""], ["kid", "w-kid", ""], ["lid", "w-lid", ""], ["led", "w-led", ""], ["red", "w-red", ""]], "chain2": [["ten", "w-ten", ""], ["hen", "w-hen", ""], ["pen", "w-pen", ""], ["pet", "w-pet", ""], ["let", "w-let", ""]], "sent": [["I sat.", "t1"], ["I am Sam.", "t2"], ["I can!", "t3"], ["I am Ken.", "t4"], ["I can hop.", "t5"], ["I can tap.", "t6"], ["I can sit.", "t7"], ["I am hot.", "t8"], ["I can nap!", "t9"]]};
+const D={"lettag": [{"day": 16, "page": 2, "name": "글자 카드"}], "letters": [["l", "l", "l-l"], ["e", "ĕ", "l-e"], ["k", "k", "l-k"], ["h", "h", "l-h"]], "words": [["et", "w-et", "", [{"day": 20, "page": 26, "name": "단어 읽기"}]], ["it", "w-it", "", [{"day": 20, "page": 26, "name": "단어 읽기"}]], ["net", "w-net", "", [{"day": 20, "page": 26, "name": "단어 읽기"}]], ["pet", "w-pet", "", [{"day": 20, "page": 26, "name": "단어 읽기"}]], ["kit", "w-kit", "", [{"day": 20, "page": 26, "name": "단어 읽기"}]], ["lit", "w-lit", "", [{"day": 20, "page": 26, "name": "단어 읽기"}]], ["hen", "w-hen", "", [{"day": 20, "page": 26, "name": "단어 읽기"}]], ["ten", "w-ten", "", [{"day": 20, "page": 26, "name": "단어 읽기"}]], ["red", "w-red", "", [{"day": 20, "page": 26, "name": "단어 읽기"}]], ["kid", "w-kid", "", [{"day": 20, "page": 26, "name": "단어 읽기"}]], ["lid", "w-lid", "", [{"day": 20, "page": 26, "name": "단어 읽기"}]], ["lip", "w-lip", "", [{"day": 20, "page": 26, "name": "단어 읽기"}]], ["lot", "w-lot", "", [{"day": 20, "page": 27, "name": "C와 V 쓰기"}]]], "non": [["hep", "n-hep", "", [{"day": 20, "page": 35, "name": "주간 확인"}]], ["lem", "n-lem", "", [{"day": 20, "page": 35, "name": "주간 확인"}]], ["kep", "n-kep", "", [{"day": 20, "page": 35, "name": "주간 확인"}]], ["nel", "n-nel", "", [{"day": 20, "page": 35, "name": "주간 확인"}]], ["het", "n-het", "", [{"day": 20, "page": 35, "name": "주간 확인"}]]], "chain": [["hen", "w-hen", "", [{"day": 20, "page": 28, "name": "소리 하나 바꾸기"}]], ["pen", "w-pen", "", [{"day": 20, "page": 28, "name": "소리 하나 바꾸기"}]], ["pet", "w-pet", "", [{"day": 20, "page": 28, "name": "소리 하나 바꾸기"}]], ["pit", "w-pit", "", [{"day": 20, "page": 28, "name": "소리 하나 바꾸기"}]], ["kit", "w-kit", "", [{"day": 20, "page": 28, "name": "소리 하나 바꾸기"}]], ["kid", "w-kid", "", [{"day": 20, "page": 28, "name": "소리 하나 바꾸기"}]], ["lid", "w-lid", "", [{"day": 20, "page": 28, "name": "소리 하나 바꾸기"}]], ["led", "w-led", "", [{"day": 20, "page": 28, "name": "소리 하나 바꾸기"}]], ["red", "w-red", "", [{"day": 20, "page": 28, "name": "소리 하나 바꾸기"}]]], "chain2": [["ten", "w-ten", "", [{"day": 20, "page": 28, "name": "소리 하나 바꾸기"}]], ["hen", "w-hen", "", [{"day": 20, "page": 28, "name": "소리 하나 바꾸기"}]], ["pen", "w-pen", "", [{"day": 20, "page": 28, "name": "소리 하나 바꾸기"}]], ["pet", "w-pet", "", [{"day": 20, "page": 28, "name": "소리 하나 바꾸기"}]], ["let", "w-let", "", [{"day": 20, "page": 28, "name": "소리 하나 바꾸기"}]]], "sent": [["I sat.", "t1", "", [{"day": 20, "page": 31, "name": "하트워드 I"}]], ["I am Sam.", "t2", "", [{"day": 20, "page": 31, "name": "하트워드 I"}]], ["I can!", "t3", "", [{"day": 20, "page": 34, "name": "미니북"}]], ["I am Ken.", "t4", "", [{"day": 20, "page": 34, "name": "미니북"}]], ["I can hop.", "t5", "", [{"day": 20, "page": 34, "name": "미니북"}]], ["I can tap.", "t6", "", [{"day": 20, "page": 34, "name": "미니북"}]], ["I can sit.", "t7", "", [{"day": 20, "page": 34, "name": "미니북"}]], ["I am hot.", "t8", "", [{"day": 20, "page": 34, "name": "미니북"}]], ["I can nap!", "t9", "", [{"day": 20, "page": 34, "name": "미니북"}]]]};
 const $=id=>document.getElementById(id);
 const audio=new Audio();audio.preload='auto';let cur=null;
 const idle=()=>$('hint').textContent='눌러서 들어 보세요';
 function mark(el){if(cur)cur.classList.remove('on');cur=el;if(el)el.classList.add('on');}
 function play(f,el,msg){mark(el);audio.src='audio/'+f+'.m4a?v=2';$('hint').textContent=msg;audio.play().catch(()=>{$('hint').textContent='다시 한 번 눌러 주세요';});}
 function btn(cls,html,label,f,msg){const b=document.createElement('button');b.className=cls;b.innerHTML=html;b.setAttribute('aria-label',label);b.onclick=()=>play(f,b,msg);return b;}
+function tagEl(tags){const d=document.createElement('div');d.className='tag';d.id=tags.map(x=>'p'+x.page).join(' ').split(' ')[0];
+  tags.forEach((x,i)=>{if(i){const s=document.createElement('i');s.textContent='·';s.style.fontStyle='normal';d.append(s);}
+   const b=document.createElement('b');b.textContent='Day '+x.day;const s=document.createElement('span');s.textContent=x.page+'페이지 '+x.name;d.append(b,s);});return d;}
+function groups(list){const g=[];list.forEach(it=>{const k=JSON.stringify(it[3]);if(!g.length||g[g.length-1].k!==k)g.push({k,tags:it[3],items:[]});g[g.length-1].items.push(it);});return g;}
+const alias={};
+function grpBox(parent,tags){const box=document.createElement('div');box.className='grp';const te=tagEl(tags);box.append(te);tags.forEach(x=>alias['p'+x.page]=alias['p'+x.page]||box);parent.append(box);return box;}
+$('lettag').append(tagEl(D.lettag));
 D.letters.forEach(([l,s,f])=>$('letters').append(btn('lt','<b>'+l+'</b><span>/'+s+'/</span>',l+' 소리 듣기',f,'소리를 따라 해 보세요')));
-function wordBox(list,id){list.forEach(([w,f,s])=>{const d=document.createElement('div');d.className='bw';
-  d.append(btn('word',w,w+' 듣기',f,'단어를 따라 읽어 보세요'));
-  if(s)d.append(btn('seg','소리 하나씩',w+' 소리 하나씩 듣기',s,'소리 하나씩 듣고 붙여 읽어 보세요'));
-  $(id).append(d);});}
+function wordBox(list,id){groups(list).forEach(g=>{const box=grpBox($(id),g.tags);const grid=document.createElement('div');grid.className='grid';box.append(grid);
+  g.items.forEach(([w,f,s])=>{const d=document.createElement('div');d.className='bw';const b=btn('word',w,w+' 듣기',f,'단어를 따라 읽어 보세요');b.id=f;d.append(b);
+  if(s)d.append(btn('seg','소리 하나씩',w+' 소리 하나씩 듣기',s,'소리 하나씩 듣고 붙여 읽어 보세요'));grid.append(d);});});}
 wordBox(D.words,'words');wordBox(D.non,'non');
 function chain(list,id){list.forEach(([w,f],i)=>{const u=document.createElement('span');u.className='cw';if(i){const e=document.createElement('em');e.textContent='→';u.append(e);}u.append(btn('word',w,w+' 듣기',f,'바뀐 소리를 찾아 보세요'));$(id).append(u);});}
-if(D.chain.length){$('chainbox').hidden=false;chain(D.chain,'chain');chain(D.chain2,'chain2');if(D.chain2.length)$('sub2').textContent='아래: '+D.chain2[0][0]+'에서 시작해 한 칸씩 쓰기';}
-D.sent.forEach(([s,f],i)=>$('sent').append(btn('word','<small>'+(i+1)+'</small>'+s,s+' 듣기',f,'손가락으로 짚으며 따라 읽어 보세요')));
+if(D.chain.length){$('chainbox').hidden=false;const cb=grpBox($('chaintag'),D.chain[0][3]);chain(D.chain,'chain');chain(D.chain2,'chain2');if(D.chain2.length)$('sub2').textContent='아래: '+D.chain2[0][0]+'에서 시작해 한 칸씩 쓰기';}
+groups(D.sent).forEach(g=>{const box=grpBox($('sent'),g.tags);const l=document.createElement('div');l.className='sent';box.append(l);
+  g.items.forEach(([s,f])=>{const i=D.sent.findIndex(x=>x[1]===f);l.append(btn('word','<small>'+(i+1)+'</small>'+s,s+' 듣기',f,'손가락으로 짚으며 따라 읽어 보세요'));});});
+function jump(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;
+  let el=alias[h]||document.getElementById(h);if(!el)return;
+  const target=el.classList.contains('word')?el:el;target.classList.add('hit');
+  setTimeout(()=>target.scrollIntoView({block:'center'}),50);
+  $('hint').textContent=el.classList.contains('word')?'표시된 단어를 눌러 들어 보세요':'이 페이지 소리예요. 눌러서 들어 보세요';
+  return true;}
 audio.addEventListener('ended',()=>{mark(null);idle();});
 audio.addEventListener('error',()=>{if(audio.getAttribute('src'))$('hint').textContent='소리를 불러오지 못했어요. 새로고침해 주세요.';});
-idle();
+if(!jump())idle();
 </script>
 </body>
 </html>
