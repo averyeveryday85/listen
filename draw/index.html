@@ -51,7 +51,8 @@ h3{font-size:22px;font-weight:400;margin:0 0 4px}
 .note{color:var(--sub);font-size:14px;margin:0 0 12px;overflow-wrap:anywhere}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font-family:'Fredoka',sans-serif;font-weight:500;font-size:15px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:5px 12px;overflow-wrap:anywhere}
-.chip.lit{background:var(--sky);border-color:var(--sky)}
+.chip{transition:transform .08s,box-shadow .08s}
+.chip.lit{background:var(--lemon);border-color:#e0a800;color:var(--ink);transform:scale(1.22);position:relative;z-index:2;box-shadow:0 0 0 5px rgba(255,217,94,.55),0 8px 18px rgba(214,120,40,.35)}
 .chip.won{background:var(--pink);border-color:var(--pink);color:#fff}
 .chip.out{background:#eeeae6;border-color:#d9d3cd;color:#8a827c}
 .chip.out em{font-family:'Jua',sans-serif;font-style:normal;font-size:13px;margin-left:6px}
@@ -228,13 +229,13 @@ function draw(){
   busy=true; render();
   const idx=pick(pool.length), win=pool[idx], roll=$("roll");
   roll.classList.remove("hit"); $("machine").classList.add("spin"); $("status").textContent="데구르르… 누가 나올까요?";
-  const chips=[...document.querySelectorAll(".chip:not(.won)")], total=reduce?6:34; let k=0;
+  const chips=[...document.querySelectorAll(".chip:not(.won)")], total=reduce?6:46; let k=0;
   const step=()=>{
     const show=k<total-1?pool[pick(pool.length)]:win;
     roll.textContent="@"+show;
     chips.forEach(c=>c.classList.toggle("lit",c.dataset.id===show));
     k++;
-    if(k<total){setTimeout(step,reduce?120:45+(k/total)**3*380)}
+    if(k<total){setTimeout(step,reduce?120:70+(k/total)**3*420)}
     else{pool.splice(idx,1);winners.push(win);times.push(now());roll.classList.add("hit");$("machine").classList.remove("spin");$("status").textContent=`${winners.length}번째 당첨자예요!`;busy=false;render();confetti()}
   };
   step();
