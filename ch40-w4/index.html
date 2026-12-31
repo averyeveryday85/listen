@@ -72,7 +72,7 @@ function tagEl(tags){const d=document.createElement('div');d.className='tag';d.i
    const b=document.createElement('b');b.textContent=typeof x.day==='number'?'Day '+x.day:x.day;const s=document.createElement('span');s.textContent=(x.page?x.page+'페이지 ':'')+x.name;d.append(b,s);});return d;}
 function groups(list){const g=[];list.forEach(it=>{const k=JSON.stringify(it[3]);if(!g.length||g[g.length-1].k!==k)g.push({k,tags:it[3],items:[]});g[g.length-1].items.push(it);});return g;}
 const alias={};
-function grpBox(parent,tags){const box=document.createElement('div');box.className='grp';const te=tagEl(tags);box.append(te);tags.forEach(x=>{if(x.page)alias['p'+x.page]=alias['p'+x.page]||box;});parent.append(box);return box;}
+function grpBox(parent,tags){const box=document.createElement('div');box.className='grp';const te=tagEl(tags);box.append(te);tags.forEach(x=>{if(x.page){const k='p'+x.page,dk='d'+(typeof x.day==='number'?x.day:'r')+'-'+k;alias[k]=alias[k]||box;alias[dk]=alias[dk]||box;}});parent.append(box);return box;}
 $('lettag').append(tagEl(D.lettag));
 D.letters.forEach(([l,s,f])=>$('letters').append(btn('lt','<b>'+l+'</b><span>/'+s+'/</span>',l+' 소리 듣기',f,'소리를 따라 해 보세요')));
 function wordBox(list,id){groups(list).forEach(g=>{const box=grpBox($(id),g.tags);const grid=document.createElement('div');grid.className='grid';box.append(grid);
@@ -84,7 +84,7 @@ if(D.chain.length){$('chainbox').hidden=false;const cb=grpBox($('chaintag'),D.ch
 groups(D.sent).forEach(g=>{const box=grpBox($('sent'),g.tags);const l=document.createElement('div');l.className='sent';box.append(l);
   g.items.forEach(([s,f])=>{const i=D.sent.findIndex(x=>x[1]===f);l.append(btn('word','<small>'+(i+1)+'</small>'+s,s+' 듣기',f,'손가락으로 짚으며 따라 읽어 보세요'));});});
 function jump(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;
-  let el=alias[h]||document.getElementById(h);if(!el)return;
+  const p=h.replace(/^d\w+-/,'');let el=alias[h]||alias[p]||document.getElementById(p);if(!el)return;
   const target=el.classList.contains('word')?el:el;target.classList.add('hit');
   setTimeout(()=>target.scrollIntoView({block:'center'}),50);
   $('hint').textContent=el.classList.contains('word')?'표시된 단어를 눌러 들어 보세요':'이 페이지 소리예요. 눌러서 들어 보세요';
